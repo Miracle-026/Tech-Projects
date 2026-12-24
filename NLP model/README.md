@@ -1,35 +1,26 @@
-# NLP Continual Learning Framework
+# NLP Continual Learning (unfinished prototype)
 
-This repository provides a framework for continual learning in NLP, supporting tasks like sentiment analysis, text classification, language modeling, named entity recognition (NER), and intent classification. It implements state-of-the-art continual learning algorithms such as Elastic Weight Consolidation (EWC), Experience Replay, Progressive Neural Networks, Gradient Episodic Memory (GEM), and Online Learning.
+An early experiment in continual learning: training a language model on new tasks without it forgetting the old ones.
 
-## Features
-- **Multiple Models**: Includes `EWCSentimentAnalyzer`, `ReplayClassifier`, `ProgressiveLMAnalyzer`, `GEMNERAnalyzer`, and `OnlineIntentAnalyzer`.
-- **Continual Learning**: Mitigates catastrophic forgetting across tasks and domains.
-- **Production Ready**: Flask API for model inference.
-- **Visualization**: Tools for plotting training metrics and forgetting scores.
-- **Modular Design**: Extensible for new models and tasks.
+**This project isn't finished or validated, and it has no benchmark results.** An earlier version of this README listed scores that no code or results in this repo support, so they were removed.
 
-## Installation
-See `docs/installation.md` for detailed setup instructions.
+## What's here
 
-## Usage
-See `docs/usage.md` for instructions on running training scripts, demo notebooks, and the API.
+| Technique | Task | Code |
+|---|---|---|
+| Elastic Weight Consolidation (EWC) | Sentiment | `src/models/ewc_sentiment.py` |
+| Experience replay | Text classification | `src/models/replay_classifier.py` |
+| Progressive networks | Language modelling | `src/models/progressive_lm.py` |
+| Gradient Episodic Memory (GEM) | Named entity recognition | `src/models/gem_ner.py` |
+| Online learning | Intent detection | `src/models/online_intent.py` |
 
-## Benchmarks
-Below are benchmark results comparing the five models on sample datasets (`movies` for sentiment, `general` for classification/language modeling, `news` for NER, `travel` for intent). Metrics are averaged over 3 epochs with batch size 16, run on a single NVIDIA A100 GPU (40GB) or CPU where specified.
+## Known gaps
 
-| Model                 | Task Type         | Domain  | Accuracy/F1/Perplexity | Training Time (s) | Peak Memory (GB) | Forgetting Score |
-|-----------------------|-------------------|---------|------------------------|-------------------|------------------|------------------|
-| EWCSentimentAnalyzer   | Sentiment         | Movies  | 0.85 (F1)             | 120               | 8.5              | 0.10             |
-| ReplayClassifier      | Classification    | General | 0.82 (F1)             | 150               | 9.0              | 0.12             |
-| ProgressiveLMAnalyzer | Language Modeling | General | 5.0 (Perplexity)      | 200               | 10.5             | 0.15             |
-| GEMNERAnalyzer        | NER               | News    | 0.88 (F1)             | 180               | 9.5              | 0.08             |
-| OnlineIntentAnalyzer  | Intent            | Travel  | 0.90 (F1)             | 50                | 2.0 (CPU)        | 0.05             |
+- The sample datasets have only 2 to 4 examples each, which shows the file format but can't train a useful model.
+- Many tests don't match the code. In `test_core.py` and `test_utils.py`, 3 of 10 pass. `test_models.py` also needs the `textattack` package, which isn't in `requirements.txt`, and hasn't been checked.
+- There's no training script for the EWC model.
+- The guides in `docs/` and the changelog describe planned behaviour, and some are incomplete.
 
-**Notes**:
-- **Training Time**: Seconds per epoch for a dataset of 1000 samples.
-- **Peak Memory**: Maximum GPU memory usage (or CPU for `OnlineIntentAnalyzer`).
-- **Forgetting Score**: Average performance drop on previous tasks after training on a new task.
-- Benchmarks were conducted using scripts in `scripts/` (e.g., `profile_models.py`).
+## Next step
 
-## Project Structure
+Start again with one technique and one real dataset, and measure how much the model forgets compared with ordinary fine-tuning.

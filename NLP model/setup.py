@@ -48,7 +48,6 @@ setup(
     },
     entry_points={
         "console_scripts": [
-            "train-ewc=scripts.train_ewc_sentiment:main",
             "train-replay=scripts.train_replay_classifier:main",
             "train-progressive=scripts.train_progressive_lm:main",
             "train-gem=scripts.train_gem_ner:main",
