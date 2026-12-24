@@ -673,3 +673,7 @@ class ExperienceReplayClassifier(ContinualLearner):
             summary['categories_by_task'][f'task_{task_id}'] = categories
         
         return summary
+
+
+# Shorter name used by the rest of the project.
+ReplayClassifier = ExperienceReplayClassifier
